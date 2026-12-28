@@ -1,214 +1,177 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // SPDX-FileCopyrightText: 2024-2026 Jonathan D.A. Jewell (hyperpolymath)
-= {{PROJECT_NAME}}
+= Awesome ATS2
 :toc:
 :toc-placement: preamble
 
-// ── Licensing ───────────────────────────────────────────────────────────────
-image:https://img.shields.io/badge/Code-MPL--2.0-blue.svg?logo=mozilla[Code licence: MPL-2.0,link="https://opensource.org/licenses/MPL-2.0"]
 image:https://img.shields.io/badge/Docs-CC--BY--SA--4.0-blue.svg?logo=creativecommons[Docs licence: CC-BY-SA-4.0,link="https://creativecommons.org/licenses/by-sa/4.0/"]
-image:https://img.shields.io/badge/Provenance-Quantum--Safe-blueviolet[Quantum-Safe Provenance,link="docs/legal/EXHIBIT-B-QUANTUM-SAFE.txt"]
 
-// ── Standard & quality gates ────────────────────────────────────────────────
-image:https://img.shields.io/badge/RSR-Rhodium_Standard-9C27B0[Rhodium Standard Repository,link="https://github.com/hyperpolymath/rhodium-standard-repositories"]
-image:https://img.shields.io/endpoint?url=https://{{OWNER}}.github.io/{{REPO}}/badges/k9.json[K9 conformance,link="https://github.com/{{OWNER}}/{{REPO}}/actions/workflows/dogfood-gate.yml"]
-image:https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}/badge[OpenSSF Best Practices,link="https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}"]
-image:https://api.scorecard.dev/projects/github.com/{{OWNER}}/{{REPO}}/badge[OpenSSF Scorecard,link="https://scorecard.dev/viewer/?uri=github.com/{{OWNER}}/{{REPO}}"]
-image:https://sonarcloud.io/api/project_badges/measure?project={{OWNER}}_{{REPO}}&metric=alert_status[SonarQube Quality Gate,link="https://sonarcloud.io/summary/new_code?id={{OWNER}}_{{REPO}}"]
-image:https://archive.softwareheritage.org/badge/origin/https://{{FORGE}}/{{OWNER}}/{{REPO}}/[Archived in Software Heritage,link="https://archive.softwareheritage.org/browse/origin/?origin_url=https://{{FORGE}}/{{OWNER}}/{{REPO}}"]
+Documentation-first catalogue of ATS2 (Postiats), the Applied Type System
+language by Hongwei Xi: official books, original publications, history,
+tutorials, examples, libraries, error-message guidance and toolchain.
 
-// ── Provenance & ecosystem ──────────────────────────────────────────────────
-image:https://img.shields.io/badge/Idris-Inside-5E5086?logo=idris&logoColor=white[Idris Inside,link="https://github.com/hyperpolymath/proven"]
-image:https://img.shields.io/badge/Zig-Zero--overhead-F7A41D?logo=zig&logoColor=black[Zig Zero-overhead FFI,link="https://github.com/hyperpolymath/typed-wasm"]
-image:https://api.thegreenwebfoundation.org/greencheckimage/{{FORGE}}[Green Web,link="https://www.thegreenwebfoundation.org/green-web-check/?url={{FORGE}}"]
-
-{{PROJECT_DESCRIPTION}}
+ATS2 separates statics from dynamics, combines dependent and linear types
+with programming with theorem proving (PwTP), checks termination with
+metrics, and compiles through C. This list exists so highly technical
+languages are findable from their best documentation first.
 
 [IMPORTANT]
 ====
-*This file is a template.* You are reading `README.adoc` from the *RSR template repo*
-(or a freshly-cloned copy of it). Run `just repo-init` to replace every `{{PLACEHOLDER}}`
-token with your project's details, then delete this admonition. Until you do, the
-`{{...}}` markers below are intentional placeholders, not content.
+Links and metadata only. Hongwei Xi's books are copyright all rights
+reserved with personal-use printing: this catalogue links to them and
+never mirrors their text. Surveyed 28/12/2026; 57 entries.
 ====
 
-== What this is
+== Start here
 
-A new repository scaffolded from the *Rhodium Standard Repository (RSR)* template:
-a batteries-included starting point that ships with CI/CD, machine-readable project
-metadata, an AI-agent gatekeeper protocol, a formally-typed ABI/FFI seam
-(Idris2 + Zig), container and reproducible-build scaffolding, and governance
-infrastructure — all wired and passing the RSR validators on day one.
+. *Introduction to Programming in ATS* (Xi) — the systematic book.
+. *Applied Type System* (arXiv:1703.08683) — the definitive framework paper.
+. EFFECTIVATS — effective programming through examples.
+. BU Resources page — try ATS in the browser and browse the source.
+. Error-messages wiki, `pats-filter` and `$showtype` — see
+  <<Error-message guidance (5) — the Idris2-communication parallel>>.
 
-Replace this section with a description of *your* project once initialised.
+== 1. Official documentation & books (8)
 
-== Quick start
-
-[source,bash]
-----
-# 1. Create a repo from this template (or clone it), then from the repo root:
-mise trust                    # allow this repository's mise.toml (needed without a TTY)
-mise install                  # the toolchain, including the yq repo-init needs
-mise exec -- bash scripts/check-mint-tools.sh   # names a missing or too-old tool; just >= 1.42.0
-mise exec -- just repo-init   # interactive bootstrap: fills every {{PLACEHOLDER}}
-
-# 2. See the available tasks:
-mise exec -- just             # lists all phases (build, test, validate, audit, ...)
-
-# 3. Check the repo still satisfies the RSR shape:
-mise exec -- just validate    # structure + metadata checks
-----
-
-`mise exec --` puts the toolchain on `PATH` for that one command. Once mise is
-activated in your shell (`eval "$(mise activate bash)"`, or your shell's
-equivalent), plain `just` works and the prefix can be dropped.
-
-`just repo-init` prompts for the project name, owner, author, licence contact, and the
-other values listed in `.machine_readable/ai/PLACEHOLDERS.adoc`, substitutes them
-across the tree, validates the result, and (if available) runs the `k9-svc` checks.
-
-[[ai-install]]
-== AI-Assisted Installation (Recommended)
-
-=== Just say it
-
-Say this to any AI assistant that can read a URL and run commands (or give you
-commands to paste):
-
-[source,text]
-----
-Create a new repository from https://github.com/hyperpolymath/rsr-template-repo
-----
-
-The URL is the key: it leads the assistant to
-link:docs/AI_INSTALLATION_GUIDE.adoc[`docs/AI_INSTALLATION_GUIDE.adoc`], the
-complete step-by-step recipe. The assistant checks your system, installs the
-prerequisites, instantiates the template with `just repo-init`, and verifies the
-result with `just doctor`.
-
-* "Set up rsr-template-repo so I can work on the template itself — https://github.com/hyperpolymath/rsr-template-repo"
-* `./launcher.sh --ai-setup` (or `just ai-setup`) prints the line and the guide path.
-
-=== What you will be asked
-
-. Your operating system (Linux, macOS, or Windows via WSL2).
-. The new project's name, owner, author and licence contact (the values listed in
-  `.machine_readable/ai/PLACEHOLDERS.adoc`).
-. To confirm the privacy notice below.
-
-=== Privacy and security
-
-[IMPORTANT]
-====
-Setting up rsr-template-repo clones this repository and installs its developer
-tools per-user with mise (no administrator rights, nothing sent anywhere).
-`just repo-init` rewrites files only inside the new checkout; it creates no
-remote repository and pushes nothing until you do.
-====
-
-=== Minting without a terminal
-
-Agents and CI can mint non-interactively: set `RSR_NON_INTERACTIVE=1` and pass
-the answers as environment variables named like the prompts' variables in
-`build/just/repo-init.just` (`PROJECT_NAME`, `REPO`, `OWNER`, `AUTHOR` and
-`AUTHOR_EMAIL` are required; any other answer left unset is blank or takes its
-default). Piping the answers to stdin in prompt order also works.
-
-=== Troubleshooting
-
-Run `just doctor`; each FAIL carries a code explained in
-link:docs/SETUP.adoc#troubleshooting[`docs/SETUP.adoc` §Troubleshooting], and
-`just heal` applies the automatic fixes. Prefer to do it yourself? The full
-manual route is link:docs/SETUP.adoc[`docs/SETUP.adoc`]; developers and
-maintainers can brief an AI with `just ai-warmup dev` / `just ai-warmup maintainer`.
-
-== What you get
-
-* *Machine-readable metadata* (`.machine_readable/descriptiles/`) — `STATE`, `META`,
-  `ECOSYSTEM`, `PLAYBOOK`, `AGENTIC`, `NEUROSYM`, `CLADE`, and `anchors/ANCHOR`,
-  in deed, so tools and agents can read the project's state and boundaries.
-* *AI gatekeeper protocol* — `rsr-template-repo_chora.deed` (the repo deed) is the
-  universal entry point that tells an AI agent how to work in this repo before it
-  touches anything; it carries the AI allocation policy and the ply directory tree.
-* *Typed ABI/FFI seam* — `src/interface/Abi/` (Idris2 type + layout proofs) over
-  `src/interface/ffi/` (Zig implementation), with generated C headers.
-* *CI/CD* — GitHub Actions for quality, security (CodeQL, Scorecard, secret
-  scanning), multi-forge mirroring, and RSR anti-pattern enforcement.
-* *Supply-chain & reproducibility* — container layering (stapeln), Guix shells,
-  SBOM, and signing hooks.
-* *Governance* — `GOVERNANCE.adoc`, `MAINTAINERS.adoc`, `.github/` community health
-  files, and a release `AUDIT.adoc` gate.
-
-== Governance badges
-
-The *K9 conformance* badge in the row at the top becomes live after
-`just repo-init` replaces the owner and repository placeholders in its URL,
-GitHub Pages is enabled with source "GitHub Actions", and an eligible push to
-`main` publishes it. `.github/workflows/dogfood-gate.yml` stages it and
-`.github/workflows/pages.yml` deploys it with the repository's GitHub Pages
-site; it is read back through the shields endpoint.
-
-[cols="1,3",options="header"]
+[cols="1,4,4,3",options="header"]
 |===
-| Badge | What it means
-
-| green `success`
-| The K9 lane ran for that commit on `main` and passed.
-
-| red `failure`
-| The K9 lane ran for that commit on `main` and failed.
-
-| grey `skipped`, `cancelled`, `unavailable`, `unknown`
-| That commit produced *no trustworthy* K9 result. Grey is not "pending" and
-  not a stale green: a skipped, cancelled or unavailable lane replaces an
-  earlier green badge with grey.
+★ | Source | Link | Licence/access
+★★★ | Introduction to Programming in ATS — Hongwei Xi, the systematic book (functional core → dependent/linear types, PwTP, templates); HTML/PDF/ePub/code | https://www.cs.bu.edu/~hwxi/atslangweb/Documents.html ; PDF http://ats-lang.github.io/FROZEN000/DOCUMENT/INT2PROGINATS/PDF/main.pdf | © Xi, all rights reserved, print for personal use — link only
+★★★ | A Tutorial on Programming Features in ATS — learn-by-examples, basic+advanced topics, staload/overloading | http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS2TUTORIAL/PDF/main_epub.pdf | © Xi, personal use — link only
+★★★ | A Functional Crash into ATS (2017) — lecture notes, list/stream processing, ATS→JS | http://ats-lang.github.io/FROZEN000/DOCUMENT/ATS2FUNCRASH/PDF/main.pdf | © Xi, personal use
+★★★ | ATS for Programming in the UNIX Environment — systems programming after Stevens/Rago APUE | http://ats-lang.sourceforge.net/DOCUMENT/ | © Xi
+★★★ | Effective Programming in ATS through Examples — refinement style, mergesort, producer-consumer, dining philosophers, redis IPC | https://github.com/githwxi/ATS-Postiats/tree/master/doc/EXAMPLE/EFFECTIVATS | Repo licence (GPLv3 compiler tree)
+★★★ | Documents index (BU mirror, maintained by Xi) — all books, pdf/html/htmltoc/htmlone/e-pdf/code + backup links, Japanese translation | https://www.cs.bu.edu/~hwxi/atslangweb/Documents.html | Index only
+★★ | Documentation index (SourceForge mirror) | http://ats-lang.sourceforge.net/DOCUMENT/ | Index only
+★★ | ATS/Anairiats (ATS1) User's Guide + Grammar + resource page (historical) | https://ats-lang.sourceforge.net/htdocs-old/RESOURCE/resource.html | © Xi
 |===
 
-* The badge is *generated output*, served from the Pages site. It is not written
-  to a branch because the estate's branch ruleset requires a pull request for
-  every branch write; a Pages deployment is not one.
-* Nothing in the badge pipeline can turn a failing validation green: only a
-  lane that ran and passed, with its artifact present, renders brightgreen.
+== 2. Original publications & theory (14)
 
-The full operational contract - the exact state table, how API errors are
-classified, how concurrent publications are serialised, and how to repair a bad
-file - is in link:.github/workflows/README.adoc[`.github/workflows/README.adoc`].
-
-== Repository map
-
-The authoritative map is generated, so it cannot drift from the tree:
-link:docs/architecture/REPOSITORY-MAP.adoc[docs/architecture/REPOSITORY-MAP.adoc]
-(regenerate with `just repo-map`; CI fails if it is stale).
-
-The short version:
-
-[cols="1,3"]
+[cols="1,4,4,3",options="header"]
 |===
-| Path | What lives there
-
-| `README.adoc`, `CLAUDE.md` | Start here - humans and AI agents respectively.
-| `src/`, `tests/`           | The code and its tests.
-| `docs/`                    | Human documentation, including the full map above.
-| `.machine_readable/`        | Manifests, contractiles and policies that tools read.
-| `build/`, `Justfile`       | Every task runs through `just`; phases live in `build/just/`.
-| `ci/`, `.github/`          | CI configuration; GitHub reads `.github/` and no other path.
+★ | Paper | Link | Notes
+★★★ | Xi, Applied Type System: An Approach to Practical Programming with Theorem-Proving (2017) | https://arxiv.org/abs/1703.08683 | Definitive framework paper; statics/dynamics separation, PwTP
+★★★ | Xi, Applied Type System (extended abstract, TYPES 2003 / LNCS 3085, 2004) | https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/ATS-types03.pdf | Origin paper
+★★★ | Chen & Xi, Combining Programming with Theorem Proving (ICFP 2005) | via https://hwxi.github.io/PUBLICATION/Selected/ | PwTP paradigm
+★★★ | Xi, Dependent ML: An Approach to Practical Programming with Dependent Types (JFP 2007) | via Selected publications above | DML, ATS ancestor
+★★★ | Xi & Pfenning, Dependent Types in Practical Programming (POPL 1999) | via Selected | Restricted dependent types origin
+★★★ | Xi, Dependent Types for Program Termination Verification (2001) | via Selected | Termination metrics — totality basis
+★★ | Xi, Imperative Programming with Dependent Types (2000, Xanadu) | via Selected | Name reused for ATS3
+★★ | Xi, Chen & Chen, Guarded Recursive Datatype Constructors | via Selected
+★★ | Cui, Donnelly & Xi, ATS: A Language That Combines Programming with Theorem Proving | https://www.researchgate.net/publication/225190597_ATS_A_Language_That_Combines_Programming_with_Theorem_Proving | Proof erasure
+★★ | Zhu & Xi, Safe Programming with Pointers through Stateful Views (PADL 2005) | https://link.springer.com/chapter/10.1007/978-3-540-30557-6_8 | Paywalled; views/viewtypes
+★★ | Xi, ATS/LF: A Type System for Constructing Proofs as Total Functional Programs | https://www.cs.bu.edu/~hwxi/atslangweb/MYDATA/ATSLF-PAfestschrift.pdf | Theorem-proving component
+★★ | Xi & Zhu, To Memory Safety through Proofs (2018) | via Selected / csauthors
+★★ | Blair & Xi, Dependent Types for Multi-Rate Flows in Synchronous Programming (EPTCS 2017) | https://ar5iv.labs.arxiv.org/html/1702.02282 | CC-BY; clocks in ATS
+★★ | Papers-about-ATS index (Xi-maintained, ATS1 era: drivers, LF, pattern matching, data structures) | https://ats-lang.sourceforge.net/htdocs-old/PAPER/paper.html | Historical breadth
+★★ | Xi selected publications page + full list | https://hwxi.github.io/PUBLICATION/Selected/ ; https://www.csauthors.net/hongwei-xi-001/ | Provenance hub; recent session-types work 2016-2026
 |===
 
-== Where to go next
+== 3. Hongwei Xi — history, comments, teaching (7)
 
-* link:docs/architecture/REPOSITORY-MAP.adoc[The repository map] — generated; what every directory is for.
-* link:EXPLAINME.adoc[EXPLAINME] — the engineering deep-dive: how the pieces actually work.
-* link:docs/AFFIRMATION.adoc[AFFIRMATION] — the dated, signed honesty snapshot of the repo's true state.
-* link:docs/AUDIT.adoc[AUDIT] — the release audit gate.
-* link:docs/AI_INSTALLATION_GUIDE.adoc[AI installation guide] — for agents instantiating this template.
-* link:.machine_readable/ai/PLACEHOLDERS.adoc[PLACEHOLDERS] — the full placeholder reference.
+- ★★★ ATS-Xanadu README: Xi's own motivation notes (2018 comment),
+  ATS3 bootstrapped 29/03/2025, alpha testing, documentation ongoing.
+  https://github.com/githwxi/ATS-Xanadu
+- ★★★ Mailing-list announcements by Xi (releases, ATS3 updates,
+  prelude): https://www.mail-archive.com/ats-lang-users@googlegroups.com/msg02717.html
+  and msg01857.html (ATS3 implementation update, 12/2019).
+- ★★ BU CS520 Principles of Programming Languages (Xi; ATS books as
+  references): https://hwxi.github.io/TEACHING/CS520/2021Sprn/admin/syllabus.pdf
+- ★★ BU CS320 Concepts of Programming Languages (Xi, ATS-based).
+- ★★ Wikipedia history summary (ML/OCaml derivation, Martin-Löf
+  inspiration, ATS2 2013, 0.4.2 14/11/2020, research use):
+  https://en.wikipedia.org/wiki/ATS_(programming_language)
+- ★★ Discourse archive of Google Group, incl. Xi answering typechecker
+  questions: https://discourse.ats-lang.org/latest?page=1
+- ★ NSF funding acknowledgement on old homepage (grants CCR-0081316 etc.):
+  https://ats-lang.sourceforge.net/htdocs-old/ATS.html
+- No "holiday comments" found; Xi's voice is in READMEs, release notes,
+  mailing list and EFFECTIVATS preface (refinement style, 25/04/2013).
 
-== Licence
+== 4. Tutorials & community learning (7)
 
-Code, configuration and scripts are link:LICENSE[Mozilla Public License 2.0]
-(`MPL-2.0`); prose documentation is `CC-BY-SA-4.0`. Both texts live in
-`LICENSES/`, and per-file `SPDX-License-Identifier` headers are authoritative.
-The GitHub-detected licence is MPL-2.0 (the root `LICENSE`). Long-term
-attribution uses Quantum-Safe Provenance — see
-link:docs/legal/EXHIBIT-B-QUANTUM-SAFE.txt[the Quantum-Safe Provenance exhibit].
+- ★★★ Resources page (BU): toolkit, try-in-browser, browse compiler/
+  prelude/libats, math puzzles, syntax highlighting service.
+  https://www.cs.bu.edu/~hwxi/atslangweb/Resources.html
+- ★★ ATS2 Notes (phlip9, 2022): syntax, staload/dynload pitfalls,
+  libraries, function types. https://phlip9.com/notes/lang/ATS/ATS2%20Notes/
+- ★★ Community page: wiki, Q&A, devel forum, IRC ##ats, reddit, JATS-UG
+  (Japanese resources). https://ats-lang.sourceforge.net/COMMUNITY/index.html
+- ★★ SourceForge wiki FAQ + Tutorials + Error messages pages:
+  https://sourceforge.net/p/ats-lang/wiki/Frequently%20asked%20questions/
+- ★★ Chris Double's topic tutorials (ATS1, flagged dated in 2014 thread):
+  https://discourse.ats-lang.org/t/ats-languages-reference-programming-manual/509
+- ★ JATS-UG ATS Programming Foundations (Japanese, Sphinx).
+- ★ dev.to overview (2025, secondary, check claims): linked in survey notes only.
+
+== 5. Examples & libraries (8)
+
+- ★★★ ATS-Postiats repo (compiler, prelude, libats, libats/ML, libats/libc,
+  doc/EXAMPLE): https://github.com/githwxi/ATS-Postiats
+- ★★★ ats-lang GitHub org repositories (examples/recipes, npm packages,
+  category-theory templates): https://github.com/orgs/ats-lang/repositories?language=ats&type=all
+- ★★ ATS1 examples index (INTRO/MISC/SHOOTOUT/ProjectEuler/AUP/SOCKET/OOP/
+  GTK/MULTICORE/CAIRO/OpenGL/SDL/PCPV/LF):
+  https://ats-lang.sourceforge.net/htdocs-old/EXAMPLE/example.html
+- ★★ contrib merged into ATS2/contrib (0.3.0): ats2cpp, ATS-extsolve
+  (+z3/smt2), CATS-parsemit, atscc2js/pl/py3/php/scm/clj/erl transpilers.
+  Release note: https://sources.debian.org/src/ats2-lang/0.4.0-1/RELEASE/ats2-postiats-0.3.0-release.html
+- ★★ libatscc2js (+ Bacon.js, Canvas, DOM, Node) in distro packages:
+  https://pkgs.alpinelinux.org/contents?name=ats2 (Alpine ats2 0.4.2)
+- ★★ External packages via npm (Xi's stated direction, 2017).
+- ★★ BUCS320 GraphSearch / parsing combinators in libats (teaching).
+- ★ Shootout benchmarks (ATS vs C claims, historical).
+
+== 6. Error-message guidance (5) — the Idris2-communication parallel
+
+- ★★★ Wiki "Error messages": five classes (parsing, linker, runtime,
+  compiler, typechecking); PostiATS-Utilities `pats-filter` pretty-prints
+  unsolved constraints. https://github-wiki-see.page/m/githwxi/ATS-Postiats/wiki/Error-messages
+- ★★★ `$showtype` / `showview` directives for typing issues (Xi + Barker,
+  2014): https://discourse.ats-lang.org/t/disagreements-with-the-typechecker/539
+- ★★ First-experience thread: obtuse errors, verbose loading output,
+  main vs main0 — exactly the communication problem to fix in awesome-ATS2.
+  https://discourse.ats-lang.org/t/not-such-a-great-first-experience-malheureusement/267
+- ★★ ATS-extsolve / extsolve-z3 / extsolve-smt2: external constraint solving.
+- ★ Clang -O2 miscompilation thread (toolchain fragility, 2015):
+  https://discourse.ats-lang.org/t/ats-and-clang-3-5/746
+
+== 7. Toolchain & releases (7)
+
+- ★★★ ATS2-0.4.2 stable (14/11/2020), GPLv3; patscc/atsopt/patsopt,
+  atsdoc, pats2xhtml, atscc2js/pl/php/py3/clj/erl/scm transpilers.
+- ★★★ SourceForge releases: https://sourceforge.net/projects/ats2-lang/
+  and contrib https://sourceforge.net/projects/ats2-lang-contrib/
+- ★★ Debian ats2-lang / Alpine ats2 packages (0.4.2 in Alpine edge/v3.22).
+- ★★ Try ATS in browser (patsopt+atscc2js) via Resources page.
+- ★★ ATS3/Xanadu: bootstrapped 29/03/2025, alpha, node/bun, JS/PY/Scheme/
+  Perl/Ruby emitters, GPLv3 compiler / LGPLv3 libs / MIT contrib.
+  https://github.com/githwxi/ATS-Xanadu
+- ★ Release-note archive in Debian sources (0.2.4–0.3.0 sampled).
+- ★ Mailing list archive 2008–2024, 2,179 messages (SourceForge).
+
+== Catalogue counts
+
+Official docs/books 8 · Publications 15 · Xi history/teaching 7 ·
+Tutorials/community 7 · Examples/libraries 8 · Error guidance 5 ·
+Toolchain/releases 7 · *Total 57 catalogue entries.*
+
+== Gaps and contributions wanted
+
+1. No single language reference manual — books + tutorial + wiki fragments.
+2. Books © Xi personal-use only; awesome list must link, never mirror text.
+3. Error guidance scattered (wiki + 2014 threads); no modern diagnostics guide.
+4. ATS2 stable frozen 2020; energy moved to ATS3/Xanadu (alpha 2025).
+5. Library docs auto-generated, thin; contrib discovery poor.
+6. Japanese resources strong (JATS-UG), English community quiet.
+7. No awesome-ATS2 anywhere found — greenfield, name unclaimed in estate.
+
+== Best five to start with
+
+1. Introduction to Programming in ATS (Xi book)
+2. Applied Type System arXiv:1703.08683
+3. EFFECTIVATS examples
+4. Resources page (try-in-browser + browse source)
+5. Error-messages wiki + pats-filter + $showtype
